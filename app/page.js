@@ -1,7 +1,7 @@
 export default function Home() {
   return (
     <main>
-      <h1>Yulduz</h1>
+      <h1 className="text-accent">Yulduz</h1>
     </main>
   );
 }

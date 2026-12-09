@@ -1,2 +1,25 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f8f7f4;
+  --color-surface: #ffffff;
+  --color-line: #e4e2dc;
+  --color-ink: #15171c;
+  --color-muted: #5b606b;
+  --color-accent: #1f6f5c;
+  --color-accent-soft: #e3f0ec;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}

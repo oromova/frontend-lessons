@@ -12,8 +12,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Frontend darslari",
-  description: "Frontendni bepulga o'rganing",
+  title: {
+    default: "Frontend UZ | Frontend darslari o'zbek tilida",
+    template: "%s | Frontend UZ",
+  },
+  description:
+    "HTML, CSS, JavaScript, React, Next.js va TypeScript bo'yicha o'zbek tilidagi bepul darslar va intervyu savollari.",
 };
 
 export default function RootLayout({ children }) {

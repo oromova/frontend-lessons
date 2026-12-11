@@ -1,14 +1,11 @@
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Poppins, JetBrains_Mono } from "next/font/google";
+import Header from "@/components/layout/Header";
 import "./globals.css";
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -27,11 +24,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="uz"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="uz" className={`${poppins.variable} ${jetbrainsMono.variable}`}>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

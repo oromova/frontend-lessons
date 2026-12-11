@@ -1,16 +1,11 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-
-const navLinks = [
-  { href: "/", label: "Bosh sahifa" },
-  { href: "/learn", label: "Darslar" },
-  { href: "/interview", label: "Intervyu" },
-  { href: "/about", label: "Men haqimda" },
-];
+import { navLinks } from "@/data/site";
+import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   return (
-    <header className="bg-navy text-white">
+    <header className="relative bg-navy text-white">
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <span className="bg-accent text-navy grid size-8 place-items-center rounded-lg font-mono text-sm">
@@ -37,6 +32,7 @@ export default function Header() {
         >
           Profil
         </Link>
+        <MobileMenu />
       </Container>
     </header>
   );

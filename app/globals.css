@@ -16,6 +16,6 @@
 
 @layer base {
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply text-ink bg-white font-sans antialiased;
   }
 }

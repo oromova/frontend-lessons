@@ -1,4 +1,5 @@
 import { Poppins, JetBrains_Mono } from "next/font/google";
+import Header from "@/components/layout/Header";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -23,11 +24,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="uz"
-      className={`${poppins.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="uz" className={`${poppins.variable} ${jetbrainsMono.variable}`}>
+      <body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

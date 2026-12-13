@@ -5,7 +5,7 @@ import CodeWindow from "./CodeWindow";
 export default function Hero() {
   return (
     <section className="bg-navy text-white">
-      <Container className="grid items-center gap-14 py-20 md:py-28 lg:grid-cols-2">
+      <Container className="grid grid-cols-1 items-center gap-14 py-20 md:py-28 lg:grid-cols-2">
         <div>
           <p className="inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm text-accent">
             O'zbek tilida bepul darslar

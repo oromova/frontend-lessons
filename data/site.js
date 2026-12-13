@@ -6,12 +6,12 @@ export const navLinks = [
 ];
 
 export const tracks = [
-  { slug: "html", label: "HTML" },
-  { slug: "css", label: "CSS" },
-  { slug: "javascript", label: "JavaScript" },
-  { slug: "react", label: "React" },
-  { slug: "nextjs", label: "Next.js" },
-  { slug: "typescript", label: "TypeScript" },
+  { slug: "html", label: "HTML", mono: "<>" },
+  { slug: "css", label: "CSS", mono: "{}" },
+  { slug: "javascript", label: "JavaScript", mono: "JS" },
+  { slug: "react", label: "React", mono: "R" },
+  { slug: "nextjs", label: "Next.js", mono: "N" },
+  { slug: "typescript", label: "TypeScript", mono: "TS" },
 ];
 
 export const socialLinks = [

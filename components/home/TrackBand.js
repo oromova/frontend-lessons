@@ -12,7 +12,7 @@ export default function TrackBand() {
             <li key={track.slug} className="flex items-center gap-2.5 text-lg font-semibold">
               <span
                 aria-hidden="true"
-                className="grid size-9 place-items-center rounded-lg bg-navy font-mono text-xs text-white"
+                className="grid size-9 place-items-center rounded-lg bg-navy font-mono text-xs text-white [font-variant-ligatures:none]"
               >
                 {track.mono}
               </span>

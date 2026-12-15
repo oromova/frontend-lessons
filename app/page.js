@@ -1,8 +1,22 @@
+import About from "@/components/home/About";
+import Benefits from "@/components/home/Benefits";
+import Courses from "@/components/home/Courses";
+import Faq from "@/components/home/Faq";
+import Hero from "@/components/home/Hero";
+import InterviewCta from "@/components/home/InterviewCta";
+import TrackBand from "@/components/home/TrackBand";
+
 export default function HomePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-bold">Frontend UZ</h1>
-      <p className="text-muted mt-4">Frontend dasturlashni o'zbek tilida o'rganing.</p>
+    <main>
+      <Hero />
+      <TrackBand />
+      <Benefits />
+      <Courses />
+      <Faq />
+      <InterviewCta />
+      <About/>
     </main>
   );
 }
+

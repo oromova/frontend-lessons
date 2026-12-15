@@ -1,3 +1,4 @@
+import About from "@/components/home/About";
 import Benefits from "@/components/home/Benefits";
 import Courses from "@/components/home/Courses";
 import Faq from "@/components/home/Faq";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Courses />
       <Faq />
       <InterviewCta />
+      <About/>
     </main>
   );
 }

@@ -11,7 +11,7 @@ export default function About() {
           alt="Yulduz Oromova"
           width={560}
           height={600}
-          className="aspect-[14/15] w-full max-w-[280px] rounded-3xl object-cover"
+          className="aspect-14/15 w-full max-w-70 rounded-3xl object-cover"
         />
 
         <div>

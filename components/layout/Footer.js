@@ -61,7 +61,7 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="py-6 text-sm text-white/50">© {year} Frontend UZ. Yulduz Oromova.</Container>
+        <Container className="py-6 text-sm text-white/50">© {year} Frontend UZ. Yulduz Mahmurbekovna.</Container>
       </div>
     </footer>
   );

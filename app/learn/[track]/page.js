@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Container from "@/components/ui/Container";
 import { tracks } from "@/data/site";
+import { getLessons } from "@/lib/lessons";
 
 function getTrack(slug) {
   return tracks.find((track) => track.slug === slug);
@@ -29,6 +30,8 @@ export default async function TrackPage({ params }) {
 
   if (!track) notFound();
 
+  const lessons = await getLessons(slug);
+
   return (
     <main>
       <section className="bg-navy text-white">
@@ -44,9 +47,36 @@ export default async function TrackPage({ params }) {
         </Container>
       </section>
 
-      <Container className="py-16 md:py-20">
-        <p className="text-muted">Darslar ro'yxati shu yerda bo'ladi.</p>
-      </Container>
+      <section aria-labelledby="lessons-title">
+        <Container className="py-16 md:py-20">
+          <h2 id="lessons-title" className="text-2xl font-semibold">
+            Darslar
+          </h2>
+
+          {lessons.length === 0 ? (
+            <p className="mt-6 text-muted">Bu kurs darslari tez orada qo'shiladi.</p>
+          ) : (
+            <ol className="mt-8 flex max-w-3xl flex-col gap-3">
+              {lessons.map((lesson, index) => (
+                <li key={lesson.slug}>
+                  <Link
+                    href={`/learn/${track.slug}/${lesson.slug}`}
+                    className="flex items-center gap-5 rounded-2xl bg-surface px-6 py-5 transition hover:bg-line"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white font-semibold text-royal">
+                      {index + 1}
+                    </span>
+                    <span>
+                      <span className="block font-semibold">{lesson.title}</span>
+                      <span className="mt-1 block text-sm text-muted">{lesson.description}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
+        </Container>
+      </section>
     </main>
   );
 }

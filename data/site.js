@@ -73,3 +73,7 @@ export const socialLinks = [
   { href: "https://t.me/yulduz_oromova", label: "Telegram" },
   { href: "https://www.linkedin.com/in/oromova/", label: "LinkedIn" },
 ];
+
+export function getTrack(slug) {
+  return tracks.find((track) => track.slug === slug);
+}

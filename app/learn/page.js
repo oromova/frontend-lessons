@@ -1,6 +1,6 @@
 import Container from "@/components/ui/Container";
 import CourseCard from "@/components/learn/CourseCard";
-import { tracks } from "@/data/site";
+import { tracks, getTrack } from "@/data/site";
 
 export const metadata = {
   title: "Darslar",

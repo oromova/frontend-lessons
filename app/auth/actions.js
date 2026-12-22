@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -34,5 +35,35 @@ export async function signup(prevState, formData) {
     return { error: "Ro'yxatdan o'tib bo'lmadi. Qayta urinib ko'ring.", values };
   }
 
+  revalidatePath("/", "layout");
   redirect("/profile");
+}
+
+export async function login(prevState, formData) {
+  const email = formData.get("email")?.toString().trim();
+  const password = formData.get("password")?.toString();
+  const values = { email };
+
+  if (!email || !password) {
+    return { error: "Email va parolni kiriting.", values };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    console.error(error);
+    return { error: "Email yoki parol noto'g'ri.", values };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/profile");
+}
+
+export async function logout() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+
+  revalidatePath("/", "layout");
+  redirect("/");
 }

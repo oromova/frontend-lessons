@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import Container from "@/components/ui/Container";
-import { createClient } from "@/lib/supabase/server";
+import Dashboard from "@/components/profile/Dashboard";
 import { logout } from "@/app/auth/actions";
+import { getAllProgress } from "@/lib/progress";
+import { buildDashboard } from "@/lib/dashboard";
 
 export const metadata = {
   title: "Profil",
@@ -10,22 +12,20 @@ export const metadata = {
 };
 
 export default async function ProfilePage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { user, rows } = await getAllProgress();
 
   if (!user) redirect("/login");
 
   const name = user.user_metadata.full_name ?? user.email;
+  const dashboard = await buildDashboard(rows);
 
   return (
-    <main className="bg-surface py-16">
+    <main className="bg-surface py-12 md:py-16">
       <Container>
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">Salom, {name}!</h1>
-            <p className="mt-2 text-muted">{user.email}</p>
+            <p className="mt-1 text-muted">{user.email}</p>
           </div>
 
           <form action={logout}>
@@ -38,7 +38,7 @@ export default async function ProfilePage() {
           </form>
         </div>
 
-        <p className="mt-10 text-muted">Bu yerda kurslar bo'yicha progressingiz ko'rinadi.</p>
+        <Dashboard dashboard={dashboard} />
       </Container>
     </main>
   );

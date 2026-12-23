@@ -5,6 +5,8 @@ import LessonList from "@/components/learn/LessonList";
 import LessonNav from "@/components/learn/LessonNav";
 import { tracks, getTrack } from "@/data/site";
 import { getLesson, getLessons } from "@/lib/lessons";
+import { getTrackProgress } from "@/lib/progress";
+import { completeLesson } from "@/app/learn/actions";
 
 export async function generateStaticParams() {
   const params = [];
@@ -41,6 +43,10 @@ export default async function LessonPage({ params }) {
   const prev = lessons[index - 1];
   const next = lessons[index + 1];
 
+  const { user, completed } = await getTrackProgress(trackSlug);
+  const isCompleted = completed.includes(lessonSlug);
+  const completeAction = completeLesson.bind(null, trackSlug, lessonSlug);
+
   return (
     <main className="bg-surface">
       <Container className="grid grid-cols-1 gap-8 py-10 lg:grid-cols-[280px_1fr] lg:py-14">
@@ -50,7 +56,7 @@ export default async function LessonPage({ params }) {
               {track.label} kursi
             </Link>
             <div className="mt-4">
-              <LessonList track={track} lessons={lessons} currentSlug={lessonSlug} />
+              <LessonList track={track} lessons={lessons} currentSlug={lessonSlug} completed={completed} />
             </div>
           </div>
         </aside>
@@ -61,7 +67,7 @@ export default async function LessonPage({ params }) {
               {track.label} kursi · {index + 1}/{lessons.length}-dars
             </summary>
             <div className="mt-4">
-              <LessonList track={track} lessons={lessons} currentSlug={lessonSlug} />
+              <LessonList track={track} lessons={lessons} currentSlug={lessonSlug} completed={completed} />
             </div>
           </details>
 
@@ -75,7 +81,14 @@ export default async function LessonPage({ params }) {
           </article>
 
           <div className="mt-8">
-            <LessonNav track={track} prev={prev} next={next} />
+            <LessonNav
+              track={track}
+              prev={prev}
+              next={next}
+              isLoggedIn={Boolean(user)}
+              isCompleted={isCompleted}
+              completeAction={completeAction}
+            />
           </div>
         </div>
       </Container>

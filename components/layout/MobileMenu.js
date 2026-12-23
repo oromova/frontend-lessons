@@ -4,10 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { navLinks } from "@/data/site";
 
-const mobileLinks = [...navLinks, { href: "/profile", label: "Profil" }];
-
-export default function MobileMenu() {
+export default function MobileMenu({ isLoggedIn }) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const mobileLinks = [
+    ...navLinks,
+    isLoggedIn ? { href: "/profile", label: "Profil" } : { href: "/login", label: "Kirish" },
+  ];
 
   return (
     <div className="md:hidden">
@@ -27,11 +30,7 @@ export default function MobileMenu() {
           <ul className="flex flex-col px-6 py-4">
             {mobileLinks.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block py-3 text-white/80 hover:text-white"
-                >
+                <Link href={link.href} onClick={() => setIsOpen(false)} className="block py-3 text-white/80 hover:text-white">
                   {link.label}
                 </Link>
               </li>

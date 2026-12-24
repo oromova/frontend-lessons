@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -66,4 +67,64 @@ export async function logout() {
 
   revalidatePath("/", "layout");
   redirect("/");
+}
+
+export async function requestPasswordReset(prevState, formData) {
+  const email = formData.get("email")?.toString().trim();
+  const values = { email };
+
+  if (!email) {
+    return { error: "Emailingizni kiriting.", values };
+  }
+
+  const origin = (await headers()).get("origin");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/auth/confirm?next=/update-password`,
+  });
+
+  if (error) {
+    console.error(error);
+    return { error: "Xat yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring.", values };
+  }
+
+  return {
+    success: "Agar bu email ro'yxatdan o'tgan bo'lsa, unga parolni tiklash havolasi yuborildi. Pochtangizni tekshiring.",
+    values,
+  };
+}
+
+export async function updatePassword(prevState, formData) {
+  const password = formData.get("password")?.toString();
+  const confirmPassword = formData.get("confirmPassword")?.toString();
+
+  if (!password || password.length < 8) {
+    return { error: "Parol kamida 8 ta belgidan iborat bo'lishi kerak." };
+  }
+
+  if (password !== confirmPassword) {
+    return { error: "Parollar bir xil emas." };
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) redirect("/forgot-password");
+
+  const { error } = await supabase.auth.updateUser({ password });
+
+  if (error) {
+    console.error(error);
+
+    if (error.code === "same_password") {
+      return { error: "Yangi parol eskisidan farq qilishi kerak." };
+    }
+
+    return { error: "Parolni o'zgartirib bo'lmadi. Qayta urinib ko'ring." };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/profile");
 }

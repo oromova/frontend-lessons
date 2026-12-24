@@ -1,14 +1,20 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { navLinks } from "@/data/site";
+import { createClient } from "@/lib/supabase/server";
 import MobileMenu from "./MobileMenu";
 
-export default function Header() {
+export default async function Header() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   return (
     <header className="relative bg-navy text-white">
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <span className="bg-accent text-navy grid size-8 place-items-center rounded-lg font-mono text-sm">
+          <span className="grid size-8 place-items-center rounded-lg bg-accent font-mono text-sm text-navy">
             &lt;/&gt;
           </span>
           Frontend UZ
@@ -27,12 +33,13 @@ export default function Header() {
         </nav>
 
         <Link
-          href="/profile"
-          className="bg-accent text-navy hidden rounded-lg px-4 py-2 text-sm font-semibold transition hover:brightness-95 md:inline-block"
+          href={user ? "/profile" : "/login"}
+          className="hidden rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-navy transition hover:brightness-95 md:inline-block"
         >
-          Profil
+          {user ? "Profil" : "Kirish"}
         </Link>
-        <MobileMenu />
+
+        <MobileMenu isLoggedIn={Boolean(user)} />
       </Container>
     </header>
   );

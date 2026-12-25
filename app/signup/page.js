@@ -16,7 +16,15 @@ export default function SignupPage() {
           <SignupForm />
         </div>
 
-        <p className="mt-6 text-center text-sm text-muted">
+        <p className="mt-6 text-center text-xs text-muted">
+          Ro'yxatdan o'tish orqali{" "}
+          <Link href="/privacy" className="text-royal hover:underline">
+            maxfiylik siyosati
+          </Link>
+          ga rozilik bildirasiz.
+        </p>
+        
+        <p className="mt-4 text-center text-sm text-muted">
           Akkauntingiz bormi?{" "}
           <Link href="/login" className="font-medium text-royal hover:underline">
             Kirish

@@ -61,7 +61,12 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="py-6 text-sm text-white/50">© {year} Frontend UZ. Yulduz Mahmurbekovna.</Container>
+        <Container className="flex flex-wrap justify-between gap-4 py-6 text-sm text-white/50">
+          <p>© {year} Frontend UZ. Yulduz Oromova.</p>
+          <Link href="/privacy" className="hover:text-white">
+            Maxfiylik siyosati
+          </Link>
+        </Container>
       </div>
     </footer>
   );
